@@ -1,0 +1,24 @@
+klw:
+  database:
+    driver: com.mysql.jdbc.Driver
+    type: mysql
+    url: 192.168.3.40
+    schema: iscc
+    username: root
+    password: Kelivcom518598
+  rabbitmq:
+    url: 192.168.3.40
+    username: klw
+    password: Klw@1597503
+    port: 5672
+    ssl:
+      enabled: false
+      algorithm: TLSv1.2
+  redis:
+    primary:
+      database: 10
+      url: 192.168.3.40
+      port: 6379
+      password:
+  gateway:
+    url: http://192.168.3.40:8910

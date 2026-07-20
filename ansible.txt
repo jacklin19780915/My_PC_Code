@@ -1,0 +1,57 @@
+ping 模块：
+ansible webserver -m ping 
+
+command 模块：
+
+ansible webservers -m command -a "ps aux"
+
+
+shell模块：
+
+
+copy模块：
+ansible webservers -m copy a 'src=/etc/hosts dest=/tmp/hosts owner=root mode=640'
+
+hostname模块：
+absible webservers -m hostname -a 'name=NBA2025'
+
+yum 模块：
+ansible webservers -m yum -a 'name=httpd state=present'  (远程安装）
+
+ansible webservers -m yum -a 'name=httpd state=absent'  (远程卸载）
+file模块：
+ansible webservers -a 'ls -l /opt'
+
+
+service模块：
+ansible webservers -a 'systemctl status nginx'
+ansible webservers -m service -a 'enabled=yes name=httpd state=started'
+
+ansible websevers -m script -a 'test.sh'
+服务器开启远端访问不用输入root密码功能的具体操作步骤：
+1、ssh-keygen -t rsa
+会在控制端的本机生成一个密钥，需要把这个生成的密钥传到其他的被控制端的主机上去。
+
+把本机 SSH 公钥传到其他主机，最标准、最简单的命令是：
+
+ssh-copy-id 用户名@主机IP
+
+示例：
+ssh-copy-id root@192.168.1.100
+
+执行后会提示输入对方主机密码，输入正确就会把你的 ~/.ssh/id_rsa.pub 追加到对方的 ~/.ssh/authorized_keys 里，之后 Ansible 就可以免密登录。
+
+如果没有 ssh-copy-id 命令（极少情况）
+可以用手动方式：
+
+cat ~/.ssh/id_rsa.pub | ssh root@192.168.1.100 "mkdir -p ~/.ssh && cat >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys"
+
+配套 Ansible 用法
+传完密钥后，你的主机清单可以直接这样写，不用密码：
+
+[servers]
+192.168.1.100 ansible_python_interpreter=/usr/bin/python3
+
+测试连通性：
+
+ansible all -m ping

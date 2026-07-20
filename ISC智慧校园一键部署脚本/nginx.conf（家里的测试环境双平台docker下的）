@@ -1,0 +1,118 @@
+user  nginx;
+worker_processes  auto;
+error_log  /var/log/nginx/error.log warn;
+pid        /var/run/nginx.pid;
+
+events {
+    worker_connections  4096;  # 优化提升并发
+}
+
+http {
+    include       /etc/nginx/mime.types;
+    default_type  application/octet-stream;
+
+    log_format  main  '$remote_addr - $remote_user [$time_local] "$request" '
+                      '$status $body_bytes_sent "$http_referer" '
+                      '"$http_user_agent" "$http_x_forwarded_for"';
+
+    access_log  /var/log/nginx/access.log  main;
+
+    sendfile        on;
+    keepalive_timeout  65;
+    client_max_body_size 100M;
+
+    # 前端项目 1
+    server {
+        listen       80;
+        server_name  10.168.1.6;
+
+        root   /usr/share/nginx/html/klick_ui_pro;
+        index  index.html;
+
+        # 前端路由
+        location / {
+            try_files $uri $uri/ /index.html;
+        }
+
+        # 文件服务（修复跨域 + 斜杠）
+        location /files/ {
+            alias /usr/share/nginx/html/file/;
+            expires 1d;
+            
+            # 完整跨域（支持所有请求）
+            add_header Access-Control-Allow-Origin *;
+            add_header Access-Control-Allow-Methods 'GET,POST,PUT,DELETE,OPTIONS';
+            add_header Access-Control-Allow-Headers '*';
+            if ($request_method = 'OPTIONS') {
+                return 204;
+            }
+        }
+
+        # 后端接口（已修复斜杠）
+        location /prod-api/ {
+            proxy_pass http://10.168.1.6:9100;
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+            proxy_connect_timeout 30s;
+            proxy_send_timeout 30s;
+            proxy_read_timeout 60s;
+        }
+
+        # 错误页（安全兜底）
+        error_page 404 /index.html;
+        error_page 500 502 503 504 /index.html;
+    }
+
+    # 前端项目 2
+    server {
+        listen       8080;
+        server_name  10.168.1.6;
+        client_max_body_size 10M;
+
+        location / {
+            root  /usr/share/nginx/html/mole;
+            index  index.html;
+            try_files $uri $uri/ /index.html;
+        }
+        
+        # 修复 proxy_pass 斜杠
+        location /gateway/ {
+            proxy_pass http://10.168.1.6:8910;
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        }
+
+        # 修复文件路径斜杠 + 关闭危险索引
+        location /files/ {
+            alias /klw/file/;
+            # autoindex off;  默认关闭，更安全
+        }
+
+        error_page 500 502 503 504 /index.html;
+    }
+
+    # 前端项目 3
+    server {
+        listen       8081;
+        server_name  10.168.1.6;
+        client_max_body_size 10M;
+
+        location / {
+            root  /usr/share/nginx/html/hamster;
+            index  index.html;
+            try_files $uri $uri/ /index.html;
+        }
+        
+        # 修复 proxy_pass
+        location /gateway/ {
+            proxy_pass http://10.168.1.6:8910;
+            proxy_set_header Host $host;
+            proxy_set_header X-Real-IP $remote_addr;
+            proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        }
+
+        error_page 500 502 503 504 /index.html;
+    }
+}

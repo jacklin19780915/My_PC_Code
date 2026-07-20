@@ -1,0 +1,32 @@
+version:'3'
+services:
+  iptv-api:
+    image: guovern/iptv-api:latest
+    container_name: iptv-api
+    restart: unless-stopped
+    tty: true
+    stdin_open: true
+
+    ports:
+      # 建议改为非特权端口，避免使用 80（需要 root）
+      - "35455:8080"
+
+    volumes:
+      - ./config:/iptv-api/config
+      - ./output:/iptv-api/output
+
+    environment:
+      PUBLIC_SCHEME: "http"
+      PUBLIC_DOMAIN: "127.0.0.1"
+      PUBLIC_PORT: "35455"
+      NGINX_HTTP_PORT: "8080"
+      CDN_URL: ""
+      HTTP_PROXY: ""
+      
+    # 添加资源限制（可选）
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+        reservations:
+          memory: 128M

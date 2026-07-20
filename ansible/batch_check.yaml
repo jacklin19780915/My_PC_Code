@@ -1,0 +1,22 @@
+- name: 批量巡检100台服务器
+  hosts: all_servers   # 匹配所有100台机器
+  gather_facts: yes    # 收集系统信息
+  tasks:
+    - name: 查看系统版本
+      command: cat /etc/os-release
+      register: system_info
+
+    - name: 查看磁盘使用率
+      command: df -h
+      register: disk_info
+
+    - name: 查看内存使用
+      command: free -h
+      register: mem_info
+
+    - name: 打印结果
+      debug:
+        msg:
+          - "主机名: {{ inventory_hostname }}"
+          - "系统版本: {{ system_info.stdout_lines[0] }}"
+          - "磁盘信息: {{ disk_info.stdout_lines }}"

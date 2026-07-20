@@ -1,0 +1,30 @@
+klw:
+  domain: http://192.168.3.40
+  gateway:
+    url: http://192.168.3.40:8910
+    oauth-url: http://192.168.3.40:8910
+    workflow-url: http://192.168.3.40:8910
+  database:
+    driver: com.mysql.jdbc.Driver
+    type: mysql
+    url: 192.168.3.40
+    schema: iscc
+    username: root
+    password: Kelivcom518598
+  redis:
+    primary:
+      database: 1
+      url: 192.168.3.40
+      port: 6379
+      password:
+  rabbitmq:
+    url: 192.168.3.40
+    username: klw
+    password: Klw@1597503
+    port: 5672
+    ssl:
+      enabled: false
+      algorithm: TLSv1.2
+  file:
+    root-url: http://192.168.3.40
+    file-path: /klw/file

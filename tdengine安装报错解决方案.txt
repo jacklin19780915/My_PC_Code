@@ -1,0 +1,104 @@
+日志显示 TDengine 一直在等待依赖服务启动（taos-keeper 和 taos-explorer），但 6043 端口连接被拒绝，说明这些组件没有正常启动。
+关键问题：
+nc -z localhost 6043 检测失败
+taos-explorer 启动了但 taos-keeper 没启动
+最后进入 sleep 1000 的无限等待
+这说明 TDengine 3.3.6.13 版本的 Docker 镜像默认启动了监控和探索器组件，但它们依赖的 keeper 服务没有就绪。
+解决方案
+方案 1：禁用监控组件（推荐，简化部署）
+使用环境变量禁用 taos-keeper 和 taos-explorer：
+bash
+复制
+#!/bin/bash
+
+mkdir -p /pst/soft/taos/data /pst/soft/taos/log
+chmod 777 /pst/soft/taos/data /pst/soft/taos/log
+
+docker rm -f tdengine 2>/dev/null
+
+docker run -d \
+  --name tdengine \
+  --restart=always \
+  -v /pst/soft/taos/data:/var/lib/taos \
+  -v /pst/soft/taos/log:/var/log/taos \
+  -p 6030:6030 \
+  -p 6041:6041 \
+  -p 6042:6042 \
+  -e TAOS_TIMEZONE=Asia/Shanghai \
+  -e TAOS_DISABLE_KEEPER=1 \        # 禁用 keeper
+  -e TAOS_DISABLE_EXPLORER=1 \       # 禁用 explorer
+  tdengine/tdengine:3.3.6.13
+
+echo "等待 TDengine 完全启动..."
+
+for i in {1..30}; do
+  if docker exec tdengine taos -u root -ptaosdata -e "SELECT 1;" >/dev/null 2>&1; then
+    echo "✅ TDengine 就绪"
+    
+    docker exec tdengine taos -u root -ptaosdata -e "
+      ALTER USER root PASS 'Pst@1597503';
+      CREATE DATABASE IF NOT EXISTS klick PRECISION 'ms' KEEP 365 DURATION 10 BUFFER 16;
+      USE klick;
+      CREATE TABLE IF NOT EXISTS test(ts timestamp, sensor_data float);
+      CREATE STABLE IF NOT EXISTS iot_node_history (ts timestamp, sensor_data varchar(1024)) TAGS (node_id bigint);
+      CREATE STABLE IF NOT EXISTS iot_sensor_history (ts timestamp, sensor_data double) TAGS (node_id bigint, sensor_id bigint);
+    "
+    
+    echo -e "\n============================================="
+    echo " ✅ TDengine 部署完成！"
+    echo " 账号：root"
+    echo " 密码：Pst@1597503"
+    echo " 数据库：klick（已创建）"
+    echo "============================================="
+    exit 0
+  fi
+  
+  echo -n "."
+  sleep 2
+done
+
+echo ""
+echo "❌ 连接失败，查看日志："
+docker logs tdengine --tail 30
+exit 1
+方案 2：使用简化版镜像（tdengine/tdengine-slim）
+如果环境变量不生效，使用精简版镜像（不含监控组件）：
+bash
+复制
+docker run -d \
+  --name tdengine \
+  --restart=always \
+  -v /pst/soft/taos/data:/var/lib/taos \
+  -v /pst/soft/taos/log:/var/log/taos \
+  -p 6030:6030 \
+  -p 6041:6041 \
+  -e TAOS_TIMEZONE=Asia/Shanghai \
+  tdengine/tdengine-slim:3.3.6.13    # 使用 slim 版本
+方案 3：自定义启动脚本
+覆盖默认的 entrypoint，只启动核心服务：
+bash
+复制
+docker run -d \
+  --name tdengine \
+  --restart=always \
+  -v /pst/soft/taos/data:/var/lib/taos \
+  -v /pst/soft/taos/log:/var/log/taos \
+  -p 6030:6030 \
+  -p 6041:6041 \
+  -e TAOS_TIMEZONE=Asia/Shanghai \
+  --entrypoint /usr/bin/taosd \      # 只启动核心服务
+  tdengine/tdengine:3.3.6.13
+立即验证
+bash
+复制
+# 清理并测试方案 1
+docker rm -f tdengine
+docker run -d --name tdengine -p 6030:6030 -e TAOS_DISABLE_KEEPER=1 -e TAOS_DISABLE_EXPLORER=1 tdengine/tdengine:3.3.6.13
+
+# 查看日志确认没有无限等待
+docker logs tdengine --tail 20
+
+# 等待 10 秒后测试连接
+sleep 10
+docker exec tdengine taos -u root -ptaosdata -e "show dnodes;"
+建议先尝试方案 1，如果环境变量不生效，改用 方案 2 的 slim 版本 最可靠。

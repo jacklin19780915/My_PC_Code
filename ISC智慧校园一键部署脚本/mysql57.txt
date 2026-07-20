@@ -1,0 +1,64 @@
+#!/bin/bash
+
+# ====================== 配置项（你可以直接改这里）======================
+MYSQL_VERSION="5.7"
+CONTAINER_NAME="my_mysql"
+MYSQL_ROOT_PASSWORD="Pst@1597503"
+HOST_PORT="3306"
+
+# 数据挂载目录
+DATA_DIR="/home/data/mysql/data"
+LOG_DIR="/home/data/mysql/log"
+
+# ======================================================================
+
+echo "==================== 开始自动安装 MySQL 5.7 ===================="
+
+# 1. 创建目录
+mkdir -p $DATA_DIR
+mkdir -p $LOG_DIR
+echo "✅ 数据目录创建完成"
+
+# 2. 拉取镜像
+echo "正在拉取 MySQL $MYSQL_VERSION 镜像..."
+docker pull mysql:$MYSQL_VERSION
+
+# 3. 停止并删除旧容器
+docker stop $CONTAINER_NAME 2>/dev/null
+docker rm $CONTAINER_NAME 2>/dev/null
+
+# 4. 启动容器
+echo "正在启动 MySQL 容器..."
+docker run -d \
+  -p $HOST_PORT:3306 \
+  --name $CONTAINER_NAME \
+  -e MYSQL_ROOT_PASSWORD=$MYSQL_ROOT_PASSWORD \
+  -v $DATA_DIR:/var/lib/mysql \
+  -v $LOG_DIR:/var/log/mysql \
+  --restart=always \
+  mysql:$MYSQL_VERSION
+
+echo "✅ MySQL 容器启动成功"
+
+# 5. 等待 MySQL 启动
+echo "⌛ 等待 MySQL 服务启动..."
+sleep 15
+
+# 6. 授权远程访问
+echo "正在授权 root 远程访问权限..."
+docker exec $CONTAINER_NAME mysql -u root -p$MYSQL_ROOT_PASSWORD -e "
+USE mysql;
+GRANT ALL PRIVILEGES ON *.* TO 'root'@'%';
+FLUSH PRIVILEGES;
+ALTER USER 'root'@'localhost' IDENTIFIED BY '$MYSQL_ROOT_PASSWORD';
+FLUSH PRIVILEGES;
+"
+
+echo "================================================================"
+echo "🎉 MySQL 5.7 一键安装完成！"
+echo "📶 连接信息："
+echo "   主机：192.168.3.40"
+echo "   端口：3306"
+echo "   账号：root"
+echo "   密码：$MYSQL_ROOT_PASSWORD"
+echo "================================================================"

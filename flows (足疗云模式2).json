@@ -1,0 +1,357 @@
+[
+    {
+        "id": "c128007c0b8da02c",
+        "type": "function",
+        "z": "9b3832bc7e6432d6",
+        "name": "开机",
+        "func": "let power = msg.payload;\nmsg.payload = {\n    commands: [\n        {\n            code: \"switch_led\",\n            value: power\n        },\n        {\n            code: \"colour_data\",\n            value: \"255,255,255\"\n        }\n    ]\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 370,
+        "y": 680,
+        "wires": [
+            [
+                "25d63cc3981aa30b"
+            ]
+        ]
+    },
+    {
+        "id": "5db28baf40b73370",
+        "type": "inject",
+        "z": "9b3832bc7e6432d6",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "true",
+        "payloadType": "bool",
+        "x": 130,
+        "y": 880,
+        "wires": [
+            [
+                "fe742ec3ad7d9ff2"
+            ]
+        ]
+    },
+    {
+        "id": "149c9b3f3027ed12",
+        "type": "inject",
+        "z": "9b3832bc7e6432d6",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "false",
+        "payloadType": "bool",
+        "x": 130,
+        "y": 940,
+        "wires": [
+            [
+                "fe742ec3ad7d9ff2",
+                "f74966338e1c3752"
+            ]
+        ]
+    },
+    {
+        "id": "af648176b985a7e6",
+        "type": "tuya-device",
+        "z": "9b3832bc7e6432d6",
+        "device": "tyd_6c60b358ca5a62753cjuzx",
+        "dps": "",
+        "multiDps": false,
+        "name": "",
+        "outputs": 10,
+        "outputsMode": 3,
+        "outputLabelList": [
+            "data",
+            "(20) switch_led",
+            "(21) work_mode",
+            "(24) colour_data",
+            "(25) scene_data",
+            "(26) countdown",
+            "(27) music_data",
+            "(28) control_data",
+            "(33) power_memory",
+            "(42) mic_music_data"
+        ],
+        "outputSelList": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+        ],
+        "x": 690,
+        "y": 640,
+        "wires": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+        ]
+    },
+    {
+        "id": "25d63cc3981aa30b",
+        "type": "debug",
+        "z": "9b3832bc7e6432d6",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 500,
+        "y": 600,
+        "wires": []
+    },
+    {
+        "id": "b98aaf3d60e30997",
+        "type": "device-node",
+        "z": "9b3832bc7e6432d6",
+        "server": "b9498aabd2d1d52b",
+        "device_name": "zuliao ",
+        "device_id": "6c60b358ca5a62753cjuzx",
+        "interval_time": "60",
+        "interval_active": true,
+        "debug": false,
+        "returnmsg": false,
+        "x": 690,
+        "y": 1060,
+        "wires": [
+            [
+                "4ef8a77cd5cb83af"
+            ]
+        ]
+    },
+    {
+        "id": "4ef8a77cd5cb83af",
+        "type": "debug",
+        "z": "9b3832bc7e6432d6",
+        "name": "debug 4",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 920,
+        "y": 1060,
+        "wires": []
+    },
+    {
+        "id": "fe742ec3ad7d9ff2",
+        "type": "function",
+        "z": "9b3832bc7e6432d6",
+        "name": "开机/关机",
+        "func": "if (msg.payload === true) {\n    msg.payload = {\n        operation: \"DP_SET\",\n        dps: { 1: true }\n    };\n} else if (msg.payload === false) {\n    msg.payload = {\n        operation: \"DP_SET\",\n        dps: { 1: false }\n    };\n}\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 420,
+        "y": 980,
+        "wires": [
+            [
+                "b98aaf3d60e30997",
+                "93b6effed7a5e0f9"
+            ]
+        ]
+    },
+    {
+        "id": "93b6effed7a5e0f9",
+        "type": "debug",
+        "z": "9b3832bc7e6432d6",
+        "name": "debug 6",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 660,
+        "y": 980,
+        "wires": []
+    },
+    {
+        "id": "f74966338e1c3752",
+        "type": "delay",
+        "z": "9b3832bc7e6432d6",
+        "name": "",
+        "pauseType": "delay",
+        "timeout": "5",
+        "timeoutUnits": "seconds",
+        "rate": "1",
+        "nbRateUnits": "1",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": false,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 280,
+        "y": 1020,
+        "wires": [
+            [
+                "a367703dc1e05918"
+            ]
+        ]
+    },
+    {
+        "id": "a367703dc1e05918",
+        "type": "function",
+        "z": "9b3832bc7e6432d6",
+        "name": "function 2",
+        "func": "if (msg.payload === true) {\n    // 开机：倒计时60分钟\n    msg.payload = {\n        operation: \"DP_SET\",\n        dps: { 5: 3600 }\n    };\n} else if (msg.payload === false) {\n    // 关机：倒计时清零，按摩停止\n    msg.payload = {\n        operation: \"DP_SET\",\n        dps: { 5: 0 }\n    };\n}\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 420,
+        "y": 1040,
+        "wires": [
+            [
+                "b98aaf3d60e30997"
+            ]
+        ]
+    },
+    {
+        "id": "ae11c3fd0b252142",
+        "type": "delay",
+        "z": "9b3832bc7e6432d6",
+        "name": "",
+        "pauseType": "delay",
+        "timeout": "5",
+        "timeoutUnits": "seconds",
+        "rate": "1",
+        "nbRateUnits": "1",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": false,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 280,
+        "y": 1120,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "tyd_6c60b358ca5a62753cjuzx",
+        "type": "tuya-local-device",
+        "name": "足疗机",
+        "project": "c5a1bdbeec0ea3c6",
+        "deviceId": "6c60b358ca5a62753cjuzx",
+        "localKey": ":UL&D*64NI~5fhu:",
+        "netType": 1,
+        "gateway": "",
+        "cid": "",
+        "autoStart": true,
+        "cacheAnnouncement": true,
+        "deviceMac": "",
+        "ip": "",
+        "port": 6668,
+        "home": "",
+        "room": "",
+        "deviceCategory": "dd",
+        "tuyaVersion": "",
+        "retryTimeout": 1000,
+        "findTimeout": 10000,
+        "watchdogTimeout": 60,
+        "eventMode": "event-both"
+    },
+    {
+        "id": "b9498aabd2d1d52b",
+        "type": "server-node",
+        "name": "Tuya Config",
+        "retry_time": "",
+        "retry_time_active": true,
+        "debug": false
+    },
+    {
+        "id": "c5a1bdbeec0ea3c6",
+        "type": "tuya-project",
+        "name": "涂鸦云",
+        "dbUri": "",
+        "translate": true,
+        "language": "en",
+        "translator": "",
+        "cloud": "e2e934475bc80268",
+        "home": "",
+        "room": "",
+        "version": 1,
+        "broker": "",
+        "fullTopic": "tuya/%topic%/%prefix%",
+        "disableArp": false,
+        "dbgProject": false,
+        "dbgCache": false,
+        "dbgCloud": false,
+        "dbgMqtt": false,
+        "dbgScanner": false
+    },
+    {
+        "id": "e2e934475bc80268",
+        "type": "tuya-cloud",
+        "name": "lin忠诚",
+        "region": "cn",
+        "userId": "",
+        "deviceId": "6c60b358ca5a62753cjuzx",
+        "appType": null
+    },
+    {
+        "id": "f73b3fbbfa9f9e52",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-contrib-tuya-devices": "1.5.5",
+            "@dereriapp/node-red-tuya-cloud-bridge": "1.0.2"
+        }
+    }
+]

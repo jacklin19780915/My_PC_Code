@@ -1,0 +1,39 @@
+klw:
+  database:
+    driver: com.mysql.jdbc.Driver
+    type: mysql
+    url: localhost:3306
+    schema: iscw
+    username: root
+    password: Kelivcom518598
+  rabbitmq:
+    url: localhost
+    username: klw
+    password: Klw@1597503
+    port: 5672
+    ssl:
+      enabled: false
+      algorithm: TLSv1.2
+  redis:
+    primary:
+      database: 9
+      url: 192.168.3.40
+      port: 6379
+      password:
+  gateway:
+    url: http://192.168.3.40:8910
+
+spring:
+  datasource:
+    driver-class-name: ${klw.database.driver}
+    url: jdbc:${klw.database.type}://${klw.database.url}/${klw.database.schema}?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=false&allowMultiQueries=true
+    username: ${klw.database.username}
+    password: ${klw.database.password}
+  jpa:
+    hibernate:
+      ddl-auto: none
+    show-sql: false
+  data:
+    redis:
+      repositories:
+        enabled: false

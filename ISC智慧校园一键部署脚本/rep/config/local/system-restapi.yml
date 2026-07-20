@@ -1,0 +1,41 @@
+klw:
+  domain: http://192.168.3.40
+  gateway:
+    url: http://192.168.3.40:8910
+    oauth-url: http://192.168.3.40:8910
+  database:
+    driver: com.mysql.jdbc.Driver
+    type: mysql
+    url: 192.168.3.40
+    schema: iscs
+    username: root
+    password: Kelivcom518598
+  redis:
+    primary:
+      database: 10
+      url: 192.168.3.40
+      port: 6379
+      password:
+  rabbitmq:
+    url: 192.168.3.40
+    username: klw
+    password: Klw@1597503
+    port: 5672
+    ssl:
+      enabled: false
+      algorithm: TLSv1.2
+  file:
+    root-url: http://192.168.3.40
+    file-path: /klw/file
+  wechat:
+    appId: wxd66f1a06e55952f3
+    secret: 44e59a4d2ad43b03362a2a02e030202a
+    message:
+      alarmNotice: 4f2sDUYqej5OzMEBsddf2pqnoLSvRUFQvXhN9326eXw
+      repairNotice: wo0lMLWdtFhIY8kzjbilNEIXDTYUiqBiTTvnE8hPSuw
+  dms:
+    appId: 63be7a1344184553b2df9fcc1f7b8a33
+    secret: d71c71d5c86d401a8505993e590157c4
+    url: https://dms.dmsiot.com/
+  entrance-guard:
+    socket: ws://172.18.1.200:61081

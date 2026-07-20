@@ -1,0 +1,112 @@
+# ==============================================
+# Ansible 运维常用主机清单 /etc/ansible/hosts
+# 说明：
+# 1. 所有主机默认使用 root 用户、22端口，可单独覆盖
+# 2. 按业务角色分组，方便批量执行命令/部署
+# 3. 支持批量主机、变量配置、多组归属
+# ==============================================
+
+# --------------------------
+# 1. 无分组主机（零散节点）
+# --------------------------
+# 适合单独管理的跳板机、监控机、堡垒机等
+jump-server ansible_host=192.168.3.1 ansible_user=root ansible_port=22
+monitor-server ansible_host=192.168.3.2 ansible_user=root ansible_port=22
+
+# --------------------------
+# 2. Web 服务器组（Nginx/Tomcat/前端服务）
+# --------------------------
+[webservers]
+web01 ansible_host=192.168.3.10 ansible_user=root ansible_port=22
+web02 ansible_host=192.168.3.11 ansible_user=root ansible_port=22
+# 批量主机写法（等价于 web03-web06）
+web[03:06] ansible_host=192.168.3.1[3:6] ansible_user=root ansible_port=22
+
+# Web组全局变量（组内所有主机生效，无需重复写）
+[webservers:vars]
+ansible_user=root
+ansible_port=22
+nginx_port=80
+tomcat_port=8080
+
+# --------------------------
+# 3. 数据库服务器组（MySQL/PostgreSQL/Oracle）
+# --------------------------
+[dbservers]
+db-master ansible_host=192.168.3.20 ansible_user=root ansible_port=22
+db-slave01 ansible_host=192.168.3.21 ansible_user=root ansible_port=22
+db-slave02 ansible_host=192.168.3.22 ansible_user=root ansible_port=22
+
+[dbservers:vars]
+ansible_user=root
+ansible_port=22
+mysql_port=3306
+backup_dir=/data/backup/mysql
+
+# --------------------------
+# 4. 中间件服务器组（Redis/ES/Kafka/RabbitMQ）
+# --------------------------
+[middleware]
+redis01 ansible_host=192.168.3.30 ansible_user=root ansible_port=22
+redis02 ansible_host=192.168.3.31 ansible_user=root ansible_port=22
+es-node[01:03] ansible_host=192.168.3.3[2:4] ansible_user=root ansible_port=22
+kafka[01:03] ansible_host=192.168.3.3[5:7] ansible_user=root ansible_port=22
+
+[middleware:vars]
+ansible_user=root
+ansible_port=22
+
+# --------------------------
+# 5. 应用服务组（Java后端/微服务）
+# --------------------------
+[appservers]
+app01 ansible_host=192.168.3.40 ansible_user=root ansible_port=22
+app02 ansible_host=192.168.3.41 ansible_user=root ansible_port=22
+app[03:05] ansible_host=192.168.3.4[3:5] ansible_user=root ansible_port=22
+
+[appservers:vars]
+ansible_user=root
+ansible_port=22
+app_dir=/data/app
+log_dir=/data/logs
+
+# --------------------------
+# 6. K8s 集群组
+# --------------------------
+[k8s_cluster]
+k8s-master ansible_host=192.168.3.50 ansible_user=root ansible_port=22
+k8s-node[01:05] ansible_host=192.168.3.5[1:5] ansible_user=root ansible_port=22
+
+[k8s_cluster:vars]
+ansible_user=root
+ansible_port=22
+kube_version=1.28.0
+pod_network_cidr=10.244.0.0/16
+
+# --------------------------
+# 7. 存储服务器组（NFS/MinIO/对象存储）
+# --------------------------
+[storage]
+nfs-server ansible_host=192.168.3.60 ansible_user=root ansible_port=22
+minio[01:04] ansible_host=192.168.3.6[1:4] ansible_user=root ansible_port=22
+
+[storage:vars]
+ansible_user=root
+ansible_port=22
+nfs_export_dir=/data/nfs
+
+# --------------------------
+# 8. 组嵌套（大组包含子组，批量管理全业务）
+# --------------------------
+# 所有业务服务器组（包含web/db/中间件/应用）
+[all_servers:children]
+webservers
+dbservers
+middleware
+appservers
+
+# 所有服务器组（包含所有节点）
+[all_nodes:children]
+all_servers
+k8s_cluster
+storage

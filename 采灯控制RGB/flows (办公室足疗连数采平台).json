@@ -1,0 +1,660 @@
+[
+    {
+        "id": "76348eed0b0c4333",
+        "type": "function",
+        "z": "d27c84274b20ef38",
+        "name": "开灯",
+        "func": "msg.payload = {\n    \"20\": true,\n    \"21\": \"colour\"\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 430,
+        "y": 2160,
+        "wires": [
+            [
+                "419d76cafcde3ba8"
+            ]
+        ]
+    },
+    {
+        "id": "d58da289a7b36c91",
+        "type": "inject",
+        "z": "d27c84274b20ef38",
+        "name": "本地关灯",
+        "props": [],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "x": 260,
+        "y": 2240,
+        "wires": [
+            [
+                "d3fe619bd1a9d80a"
+            ]
+        ]
+    },
+    {
+        "id": "c364ad048f6a9078",
+        "type": "tuya-manager",
+        "z": "d27c84274b20ef38",
+        "project": "6390464642beb9b0",
+        "name": "我的云涂鸦",
+        "x": 630,
+        "y": 2320,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "419d76cafcde3ba8",
+        "type": "tuya-device",
+        "z": "d27c84274b20ef38",
+        "device": "tyd_6cc346613f09cec06bsbgu",
+        "dps": "",
+        "multiDps": false,
+        "name": "",
+        "outputs": 10,
+        "outputsMode": 3,
+        "outputLabelList": [
+            "data",
+            "(20) switch_led",
+            "(21) work_mode",
+            "(24) colour_data",
+            "(25) scene_data",
+            "(26) countdown",
+            "(27) music_data",
+            "(28) control_data",
+            "(33) power_memory",
+            "(42) mic_music_data"
+        ],
+        "outputSelList": [
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true,
+            true
+        ],
+        "x": 610,
+        "y": 2200,
+        "wires": [
+            [
+                "e5e17a0d84b22858",
+                "1f473198887fa9fe"
+            ],
+            [
+                "be659ce265c76003"
+            ],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+        ]
+    },
+    {
+        "id": "23d6b22ac2965cf6",
+        "type": "inject",
+        "z": "d27c84274b20ef38",
+        "name": "本地开灯",
+        "props": [],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "x": 260,
+        "y": 2200,
+        "wires": [
+            [
+                "76348eed0b0c4333"
+            ]
+        ]
+    },
+    {
+        "id": "8b3e7e5bd6a59f3c",
+        "type": "ui_slider",
+        "z": "d27c84274b20ef38",
+        "name": "",
+        "label": "足疗机电机",
+        "tooltip": "",
+        "group": "95c4617dcd9e368c",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "outs": "all",
+        "topic": "R",
+        "topicType": "str",
+        "min": 0,
+        "max": "255",
+        "step": 1,
+        "className": "",
+        "x": 250,
+        "y": 2060,
+        "wires": [
+            [
+                "0ab0d7810d817535"
+            ]
+        ]
+    },
+    {
+        "id": "ba42e182f1ae3f22",
+        "type": "ui_slider",
+        "z": "d27c84274b20ef38",
+        "name": "",
+        "label": "足疗机加热",
+        "tooltip": "",
+        "group": "95c4617dcd9e368c",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "outs": "all",
+        "topic": "G",
+        "topicType": "str",
+        "min": 0,
+        "max": "255",
+        "step": "1",
+        "className": "",
+        "x": 250,
+        "y": 2100,
+        "wires": [
+            [
+                "0ab0d7810d817535"
+            ]
+        ]
+    },
+    {
+        "id": "f5bc389217a91739",
+        "type": "ui_slider",
+        "z": "d27c84274b20ef38",
+        "name": "",
+        "label": "足疗机充气",
+        "tooltip": "",
+        "group": "95c4617dcd9e368c",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "outs": "all",
+        "topic": "B",
+        "topicType": "str",
+        "min": 0,
+        "max": "255",
+        "step": "1",
+        "className": "",
+        "x": 250,
+        "y": 2140,
+        "wires": [
+            [
+                "0ab0d7810d817535"
+            ]
+        ]
+    },
+    {
+        "id": "e5e17a0d84b22858",
+        "type": "debug",
+        "z": "d27c84274b20ef38",
+        "name": "debug 4",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1020,
+        "y": 1980,
+        "wires": []
+    },
+    {
+        "id": "0ab0d7810d817535",
+        "type": "function",
+        "z": "d27c84274b20ef38",
+        "name": "function 7",
+        "func": "// 缓存三色数值\ncontext.rgb = context.rgb || {r:0,g:0,b:0};\nlet val = msg.payload;\nlet topic = msg.topic;\n\n// 更新对应通道\nif(topic === \"R\") context.rgb.r = val;\nif(topic === \"G\") context.rgb.g = val;\nif(topic === \"B\") context.rgb.b = val;\n\n// RGB转标准0~1区间\nlet r = context.rgb.r / 255;\nlet g = context.rgb.g / 255;\nlet b = context.rgb.b / 255;\n\nlet max = Math.max(r, g, b);\nlet min = Math.min(r, g, b);\nlet h = 0, s = 0, v = max;\nlet delta = max - min;\n\n// HSV标准换算\nif (delta > 0) {\n    s = delta / max;\n    if (max === r) {\n        h = ((g - b) / delta + (g < b ? 6 : 0)) / 6;\n    } else if (max === g) {\n        h = ((b - r) / delta + 2) / 6;\n    } else {\n        h = ((r - g) / delta + 4) / 6;\n    }\n}\n\n// 缩放至设备要求区间，删除之前s最低10的限制，低数值也能渐变\nlet hVal = Math.round(h * 360);\nlet sVal = Math.round(s * 1000);\nlet vVal = Math.round(v * 1000);\n\n// 数值限幅，防止超出0~999\nfunction numTo4Hex(num) {\n    num = Math.max(0, Math.min(num, 999));\n    return num.toString(16).padStart(4, \"0\");\n}\n// DP24固定格式：HHHHSSSSVVVV 12位十六进制\nlet colorHex = numTo4Hex(hVal) + numTo4Hex(sVal) + numTo4Hex(vVal);\n\n// 正确payload格式，只下发DP24，不再单独输出r/g/b\nmsg.payload = { \"24\": colorHex };\nmsg.topic = \"\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 440,
+        "y": 2100,
+        "wires": [
+            [
+                "419d76cafcde3ba8"
+            ]
+        ]
+    },
+    {
+        "id": "5b031716fe57a0f3",
+        "type": "mqtt out",
+        "z": "d27c84274b20ef38",
+        "name": "上行控制",
+        "topic": "/dev/coo/1003",
+        "qos": "2",
+        "retain": "true",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "abe3b5d6a10a722d",
+        "x": 1200,
+        "y": 2140,
+        "wires": []
+    },
+    {
+        "id": "07e4a51f64c2e636",
+        "type": "mqtt in",
+        "z": "d27c84274b20ef38",
+        "name": "平台控制",
+        "topic": "/dev/controller/value/1003",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "abe3b5d6a10a722d",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 140,
+        "y": 2440,
+        "wires": [
+            [
+                "8bd6961ab75724b1",
+                "c5d6d16d85e575ca"
+            ]
+        ]
+    },
+    {
+        "id": "d3fe619bd1a9d80a",
+        "type": "function",
+        "z": "d27c84274b20ef38",
+        "name": "关灯",
+        "func": "msg.payload = {\n    \"20\": false,\n    \"21\": \"colour\"\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 430,
+        "y": 2200,
+        "wires": [
+            [
+                "419d76cafcde3ba8"
+            ]
+        ]
+    },
+    {
+        "id": "1f473198887fa9fe",
+        "type": "function",
+        "z": "d27c84274b20ef38",
+        "name": "function 2",
+        "func": "let Data = msg.payload;\n// 获取当前时间\nlet now = new Date();\n// 设置毫秒部分为0\nnow.setMilliseconds(0);\n// 获取处理后的时间戳（毫秒为单位）\nlet time = now.getTime();\n\n// 提取涂鸦DP并转换A0布尔转0/1\nlet dp20 = Data[\"20\"];\nlet A0 = dp20 ? 1 : 0;\nlet A1 = Data[\"21\"];\nlet A2 = Data[\"24\"];\nlet A3 = Data[\"25\"];\nlet A4 = Data[\"26\"];\nlet A5 = Data[\"42\"];\n\n// 严格沿用你截图里的标准上报数组格式\nlet mqttJSON = [\n    {\"time\": time,\"sensor_device_id\": 1,\"port_id\": 0,\"sdata\": A0},\n    {\"time\": time,\"sensor_device_id\": 1,\"port_id\": 1,\"sdata\": A1},\n    {\"time\": time,\"sensor_device_id\": 1,\"port_id\": 2,\"sdata\": A2},\n    {\"time\": time,\"sensor_device_id\": 1,\"port_id\": 3,\"sdata\": A3},\n    {\"time\": time,\"sensor_device_id\": 1,\"port_id\": 4,\"sdata\": A4},\n    {\"time\": time,\"sensor_device_id\": 1,\"port_id\": 5,\"sdata\": A5}\n];\n\nmsg.payload = mqttJSON;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 920,
+        "y": 2140,
+        "wires": [
+            [
+                "5b031716fe57a0f3",
+                "e84c177a212425ab"
+            ]
+        ]
+    },
+    {
+        "id": "4f451a6a7b850e42",
+        "type": "function",
+        "z": "d27c84274b20ef38",
+        "name": "function 1",
+        "func": "let Data = msg.payload;\n// 获取当前时间\nlet now = new Date();\n// 设置毫秒部分为0\nnow.setMilliseconds(0);\n// 获取处理后的时间戳（毫秒为单位）\nlet time = now.getTime();\n\n// 提取涂鸦DP对应数值\nlet dp20 = Data[\"20\"];\nlet A0 = dp20 ? 1 : 0; // 核心转换：true→1，false→0\nlet A1 = Data[\"21\"];\nlet A2 = Data[\"24\"];\nlet A3 = Data[\"25\"];\nlet A4 = Data[\"26\"];\nlet A5 = Data[\"42\"];\n\n// 严格沿用原有数组上报结构\nlet mqttJSON = [\n    {\"time\": time,\"sensor_device_id\": 1,\"port_id\": 0,\"sdata\": A0},\n    {\"time\": time,\"sensor_device_id\": 1,\"port_id\": 1,\"sdata\": A1},\n    {\"time\": time,\"sensor_device_id\": 1,\"port_id\": 2,\"sdata\": A2},\n    {\"time\": time,\"sensor_device_id\": 1,\"port_id\": 3,\"sdata\": A3},\n    {\"time\": time,\"sensor_device_id\": 1,\"port_id\": 4,\"sdata\": A4},\n    {\"time\": time,\"sensor_device_id\": 1,\"port_id\": 5,\"sdata\": A5}\n];\n\nmsg.payload = mqttJSON\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 920,
+        "y": 2200,
+        "wires": [
+            [
+                "ac303123d755b928"
+            ]
+        ]
+    },
+    {
+        "id": "ac303123d755b928",
+        "type": "debug",
+        "z": "d27c84274b20ef38",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1240,
+        "y": 2200,
+        "wires": []
+    },
+    {
+        "id": "a4da73b97f1d4a83",
+        "type": "function",
+        "z": "d27c84274b20ef38",
+        "name": "function 3",
+        "func": "let now = new Date();\nnow.setMilliseconds(0);\nlet time = now.getTime();\n\nlet A0 = 6.5;\nlet A1 = 5.9;\nlet A2 = 3.5;\nlet A3 = 66;\nlet A4 = 9;\nlet A5 = 8;\n\nlet mqttJSON = [\n    {\"time\": time,\"sensor_device_id\": 1,\"port_id\": 0,\"sdata\": A0},\n    {\"time\": time,\"sensor_device_id\": 1,\"port_id\": 1,\"sdata\": A1},\n    {\"time\": time,\"sensor_device_id\": 1,\"port_id\": 2,\"sdata\": A2},\n    {\"time\": time,\"sensor_device_id\": 1,\"port_id\": 3,\"sdata\": A3},\n    {\"time\": time,\"sensor_device_id\": 1,\"port_id\": 4,\"sdata\": A4},\n    {\"time\": time,\"sensor_device_id\": 1,\"port_id\": 5,\"sdata\": A5}\n];\n\nmsg.payload = mqttJSON;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1000,
+        "y": 2520,
+        "wires": [
+            [
+                "d488b20ba48816f5"
+            ]
+        ]
+    },
+    {
+        "id": "c357037aca319309",
+        "type": "inject",
+        "z": "d27c84274b20ef38",
+        "name": "模拟一直有数据上传",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "1",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 800,
+        "y": 2520,
+        "wires": [
+            [
+                "a4da73b97f1d4a83"
+            ]
+        ]
+    },
+    {
+        "id": "d488b20ba48816f5",
+        "type": "debug",
+        "z": "d27c84274b20ef38",
+        "name": "debug 3",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1180,
+        "y": 2520,
+        "wires": []
+    },
+    {
+        "id": "074fbecc3f80ce03",
+        "type": "mqtt in",
+        "z": "d27c84274b20ef38",
+        "name": "平台控制",
+        "topic": "/dev/controller/switch/1003",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "abe3b5d6a10a722d",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 160,
+        "y": 2520,
+        "wires": [
+            [
+                "bdbf51d9ec42b2a1"
+            ]
+        ]
+    },
+    {
+        "id": "8bd6961ab75724b1",
+        "type": "debug",
+        "z": "d27c84274b20ef38",
+        "name": "debug 6",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 300,
+        "y": 2360,
+        "wires": []
+    },
+    {
+        "id": "bdbf51d9ec42b2a1",
+        "type": "function",
+        "z": "d27c84274b20ef38",
+        "name": "平台开关机",
+        "func": "// 解析平台下发数组指令\nlet arr = msg.payload;\n// 取第一条指令对象\nlet cmdObj = arr[0];\n\n// 校验指令合法性\nif (!cmdObj || cmdObj.command === undefined) {\n    return null;\n}\n\n// 根据command生成涂鸦灯光标准DP\nif (cmdObj.command === 1) {\n    // 开灯，和本地开灯function输出完全一致\n    msg.payload = {\n        \"20\": true,\n        \"21\": \"colour\"\n    };\n} else if (cmdObj.command === 0) {\n    // 关灯，和本地关灯function输出完全一致\n    msg.payload = {\n        \"20\": false,\n        \"21\": \"colour\"\n    };\n} else {\n    // 无效指令丢弃\n    return null;\n}\n\nmsg.topic = \"\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 350,
+        "y": 2520,
+        "wires": [
+            [
+                "419d76cafcde3ba8"
+            ]
+        ]
+    },
+    {
+        "id": "c5d6d16d85e575ca",
+        "type": "function",
+        "z": "d27c84274b20ef38",
+        "name": "function 4",
+        "func": "// 缓存RGB三色数值，和function7共用全局缓存\ncontext.rgb = context.rgb || { r: 0, g: 0, b: 0 };\n\n// 解析平台下发数组报文\nlet recvArr = msg.payload;\n// 校验输入必须是数组，否则丢弃\nif (!Array.isArray(recvArr) || recvArr.length <= 0) {\n    return null;\n}\nlet cmdData = recvArr[0];\n// 校验缺少port_id/value字段直接丢弃\nif (cmdData.port_id === undefined || cmdData.value === undefined) {\n    return null;\n}\n\n// 取值并限制数值在0~255之间，防止越界\nlet val = Math.max(0, Math.min(255, cmdData.value));\n\n// 根据port_id分别赋值R/G/B\nif (cmdData.port_id === \"0\") {\n    context.rgb.r = val;\n} else if (cmdData.port_id === \"1\") {\n    context.rgb.g = val;\n} else if (cmdData.port_id === \"2\") {\n    context.rgb.b = val;\n} else {\n    // 非R/G/B端口指令直接丢弃\n    return null;\n}\n\n// -------------------------- 下方完全复刻你function7原生转换逻辑 --------------------------\nlet r = context.rgb.r / 255;\nlet g = context.rgb.g / 255;\nlet b = context.rgb.b / 255;\n\nlet max = Math.max(r, g, b);\nlet min = Math.min(r, g, b);\nlet h = 0, s = 0, v = max;\nlet delta = max - min;\n\n// HSV标准换算\nif (delta > 0) {\n    s = delta / max;\n    if (max === r) {\n        h = ((g - b) / delta + (g < b ? 6 : 0)) / 6;\n    } else if (max === g) {\n        h = ((b - r) / delta + 2) / 6;\n    } else {\n        h = ((r - g) / delta + 4) / 6;\n    }\n}\n\n// 缩放至设备0~1000区间，无饱和度下限，灰度平滑过渡\nlet hVal = Math.round(h * 360);\nlet sVal = Math.round(s * 1000);\nlet vVal = Math.round(v * 1000);\n\n// 数值限幅函数，保证0~999，输出4位补零十六进制\nfunction numTo4Hex(num) {\n    num = Math.max(0, Math.min(num, 999));\n    return num.toString(16).padStart(4, \"0\");\n}\n// DP24固定格式：HHHHSSSSVVVV 12位十六进制字符串\nlet colorHex = numTo4Hex(hVal) + numTo4Hex(sVal) + numTo4Hex(vVal);\n\n// 输出涂鸦标准DP控制报文\nmsg.payload = { \"24\": colorHex };\nmsg.topic = \"\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 340,
+        "y": 2440,
+        "wires": [
+            [
+                "419d76cafcde3ba8",
+                "0c38b1358e4649ae"
+            ]
+        ]
+    },
+    {
+        "id": "0c38b1358e4649ae",
+        "type": "debug",
+        "z": "d27c84274b20ef38",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 600,
+        "y": 2440,
+        "wires": []
+    },
+    {
+        "id": "be659ce265c76003",
+        "type": "debug",
+        "z": "d27c84274b20ef38",
+        "name": "debug 5",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1020,
+        "y": 2020,
+        "wires": []
+    },
+    {
+        "id": "e84c177a212425ab",
+        "type": "debug",
+        "z": "d27c84274b20ef38",
+        "name": "debug 7",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1070,
+        "y": 2100,
+        "wires": []
+    },
+    {
+        "id": "6390464642beb9b0",
+        "type": "tuya-project",
+        "name": "我的云涂鸦",
+        "dbUri": "",
+        "translate": true,
+        "language": "en",
+        "translator": "",
+        "cloud": "b8067f67cd82f653",
+        "home": "",
+        "room": "",
+        "version": 1,
+        "broker": "",
+        "fullTopic": "tuya/%topic%/%prefix%",
+        "disableArp": false,
+        "dbgProject": false,
+        "dbgCache": false,
+        "dbgCloud": false,
+        "dbgMqtt": false,
+        "dbgScanner": false
+    },
+    {
+        "id": "tyd_6cc346613f09cec06bsbgu",
+        "type": "tuya-local-device",
+        "name": "Tuya",
+        "project": "6390464642beb9b0",
+        "deviceId": "6cc346613f09cec06bsbgu",
+        "localKey": "))tw0XJ$McB`lRfY",
+        "netType": 1,
+        "gateway": "",
+        "cid": "",
+        "autoStart": true,
+        "cacheAnnouncement": true,
+        "port": 6668,
+        "home": "",
+        "room": "",
+        "retryTimeout": 1000,
+        "findTimeout": 10000,
+        "watchdogTimeout": 60,
+        "eventMode": "event-both"
+    },
+    {
+        "id": "95c4617dcd9e368c",
+        "type": "ui_group",
+        "name": "RGB灯光调色",
+        "tab": "5ba18818515fdd34",
+        "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "abe3b5d6a10a722d",
+        "type": "mqtt-broker",
+        "name": "下行控制",
+        "broker": "192.168.3.253",
+        "port": 1883,
+        "clientid": "klickTest01",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "b8067f67cd82f653",
+        "type": "tuya-cloud",
+        "name": "我的云涂鸦",
+        "region": "cn",
+        "userId": "",
+        "deviceId": "6cc346613f09cec06bsbgu",
+        "appType": null
+    },
+    {
+        "id": "5ba18818515fdd34",
+        "type": "ui_tab",
+        "name": "H",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "f968a77d7d15c608",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-contrib-tuya-devices": "1.5.5",
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]

@@ -1,0 +1,31 @@
+---
+- name: 批量操作100台服务器
+  hosts: all_servers
+  tasks:
+    # 1. 批量创建目录
+    - name: 创建工作目录
+      file:
+        path: /opt/myapp
+        state: directory
+        mode: '0755'
+
+    # 2. 批量上传文件（本地文件 → 所有机器）
+    - name: 分发配置文件
+      copy:
+        src: ./local_file.txt  # 控制机本地文件
+        dest: /opt/myapp/
+        owner: root
+        group: root
+
+    # 3. 批量执行shell命令
+    - name: 批量执行初始化脚本
+      shell: |
+        echo "批量初始化完成" >> /opt/myapp/init.log
+        systemctl daemon-reload
+
+    # 4. 批量安装软件（以nginx为例）
+    - name: 安装Nginx
+      yum:
+        name: nginx
+        state: present
+      when: ansible_os_family == "RedHat"  # 只在CentOS执行

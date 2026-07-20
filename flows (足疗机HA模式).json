@@ -1,0 +1,664 @@
+[
+    {
+        "id": "0b696ea1cc0ed0be",
+        "type": "api-call-service",
+        "z": "3f1460d4bde80ca9",
+        "name": "",
+        "server": "b9222194dec3072f",
+        "version": 7,
+        "debugenabled": false,
+        "action": "light.turn_on",
+        "floorId": [],
+        "areaId": [],
+        "deviceId": [
+            "43cc0bc35bd4f46de5c000a68362fcba"
+        ],
+        "entityId": [],
+        "labelId": [],
+        "data": "",
+        "dataType": "jsonata",
+        "mergeContext": "",
+        "mustacheAltTags": false,
+        "outputProperties": [],
+        "queue": "none",
+        "blockInputOverrides": true,
+        "domain": "light",
+        "service": "turn_on",
+        "x": 610,
+        "y": 140,
+        "wires": [
+            [
+                "53679c5fcb2e161b"
+            ]
+        ]
+    },
+    {
+        "id": "502fb4a8fe63ac6c",
+        "type": "api-call-service",
+        "z": "3f1460d4bde80ca9",
+        "name": "",
+        "server": "b9222194dec3072f",
+        "version": 7,
+        "debugenabled": false,
+        "action": "switch.turn_on",
+        "floorId": [],
+        "areaId": [],
+        "deviceId": [
+            "c3dc604f810bbff1af46a7fe05e23058"
+        ],
+        "entityId": [],
+        "labelId": [],
+        "data": "",
+        "dataType": "jsonata",
+        "mergeContext": "",
+        "mustacheAltTags": false,
+        "outputProperties": [],
+        "queue": "none",
+        "blockInputOverrides": true,
+        "domain": "switch",
+        "service": "turn_on",
+        "x": 620,
+        "y": 560,
+        "wires": [
+            [
+                "d49c302685e1ad7a"
+            ]
+        ]
+    },
+    {
+        "id": "8f63028e76c04a40",
+        "type": "function",
+        "z": "3f1460d4bde80ca9",
+        "name": "R",
+        "func": "let val = parseInt(msg.payload).toString(16).padStart(2,'0').toUpperCase();\nmsg.payload = {\n    colour_data: `${val}000000000000000`\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 430,
+        "y": 140,
+        "wires": [
+            [
+                "0b696ea1cc0ed0be"
+            ]
+        ]
+    },
+    {
+        "id": "6716390913ab2519",
+        "type": "function",
+        "z": "3f1460d4bde80ca9",
+        "name": "G 通道 ",
+        "func": "let val = parseInt(msg.payload).toString(16).padStart(2,'0').toUpperCase();\nmsg.payload = {\n    colour_data: `00${val}000000000000000`\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 430,
+        "y": 220,
+        "wires": [
+            [
+                "f1885ba4d97e26d3"
+            ]
+        ]
+    },
+    {
+        "id": "d49c302685e1ad7a",
+        "type": "debug",
+        "z": "3f1460d4bde80ca9",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 860,
+        "y": 560,
+        "wires": []
+    },
+    {
+        "id": "53679c5fcb2e161b",
+        "type": "debug",
+        "z": "3f1460d4bde80ca9",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 790,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "100de10cb8ed0cb8",
+        "type": "inject",
+        "z": "3f1460d4bde80ca9",
+        "name": "R 低速运行",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "85",
+        "payloadType": "num",
+        "x": 140,
+        "y": 80,
+        "wires": [
+            [
+                "8f63028e76c04a40"
+            ]
+        ]
+    },
+    {
+        "id": "3c5cfa6a7442584a",
+        "type": "inject",
+        "z": "3f1460d4bde80ca9",
+        "name": "R 中速运行",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "170",
+        "payloadType": "num",
+        "x": 140,
+        "y": 120,
+        "wires": [
+            [
+                "8f63028e76c04a40"
+            ]
+        ]
+    },
+    {
+        "id": "26af6ab95470c50e",
+        "type": "inject",
+        "z": "3f1460d4bde80ca9",
+        "name": "R 全速运行",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "255",
+        "payloadType": "num",
+        "x": 140,
+        "y": 160,
+        "wires": [
+            [
+                "8f63028e76c04a40"
+            ]
+        ]
+    },
+    {
+        "id": "e95381fa5243e98a",
+        "type": "inject",
+        "z": "3f1460d4bde80ca9",
+        "name": "G 低速运行",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "85",
+        "payloadType": "num",
+        "x": 150,
+        "y": 240,
+        "wires": [
+            [
+                "6716390913ab2519"
+            ]
+        ]
+    },
+    {
+        "id": "f4f9ac8482739923",
+        "type": "inject",
+        "z": "3f1460d4bde80ca9",
+        "name": "G 中速运行",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "170",
+        "payloadType": "num",
+        "x": 150,
+        "y": 280,
+        "wires": [
+            [
+                "6716390913ab2519"
+            ]
+        ]
+    },
+    {
+        "id": "265ac70db82f6092",
+        "type": "inject",
+        "z": "3f1460d4bde80ca9",
+        "name": "G 全速运行",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "255",
+        "payloadType": "num",
+        "x": 150,
+        "y": 320,
+        "wires": [
+            [
+                "6716390913ab2519"
+            ]
+        ]
+    },
+    {
+        "id": "a63ba734605c9615",
+        "type": "inject",
+        "z": "3f1460d4bde80ca9",
+        "name": "B低速运行",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "85",
+        "payloadType": "num",
+        "x": 140,
+        "y": 400,
+        "wires": [
+            [
+                "20f05e5b36385f75"
+            ]
+        ]
+    },
+    {
+        "id": "a2fb33b7ccb4c64e",
+        "type": "inject",
+        "z": "3f1460d4bde80ca9",
+        "name": "B 中速运行",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "170",
+        "payloadType": "num",
+        "x": 140,
+        "y": 440,
+        "wires": [
+            [
+                "20f05e5b36385f75"
+            ]
+        ]
+    },
+    {
+        "id": "490944bf66d3e98a",
+        "type": "inject",
+        "z": "3f1460d4bde80ca9",
+        "name": "B全速运行",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "255",
+        "payloadType": "num",
+        "x": 140,
+        "y": 480,
+        "wires": [
+            [
+                "20f05e5b36385f75"
+            ]
+        ]
+    },
+    {
+        "id": "20f05e5b36385f75",
+        "type": "function",
+        "z": "3f1460d4bde80ca9",
+        "name": "B通道 ",
+        "func": "let val = parseInt(msg.payload).toString(16).padStart(2, '0').toUpperCase();\nmsg.payload = {\n    colour_data: `0000${val}00000000000000`\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 430,
+        "y": 300,
+        "wires": [
+            [
+                "1d1be909988bc3b5"
+            ]
+        ]
+    },
+    {
+        "id": "f1885ba4d97e26d3",
+        "type": "api-call-service",
+        "z": "3f1460d4bde80ca9",
+        "name": "",
+        "server": "b9222194dec3072f",
+        "version": 7,
+        "debugenabled": false,
+        "action": "light.turn_on",
+        "floorId": [],
+        "areaId": [],
+        "deviceId": [
+            "43cc0bc35bd4f46de5c000a68362fcba"
+        ],
+        "entityId": [],
+        "labelId": [],
+        "data": "",
+        "dataType": "jsonata",
+        "mergeContext": "",
+        "mustacheAltTags": false,
+        "outputProperties": [],
+        "queue": "none",
+        "blockInputOverrides": true,
+        "domain": "light",
+        "service": "turn_on",
+        "x": 610,
+        "y": 240,
+        "wires": [
+            [
+                "699f7edf01d6ce7a"
+            ]
+        ]
+    },
+    {
+        "id": "1d1be909988bc3b5",
+        "type": "api-call-service",
+        "z": "3f1460d4bde80ca9",
+        "name": "",
+        "server": "b9222194dec3072f",
+        "version": 7,
+        "debugenabled": false,
+        "action": "light.turn_on",
+        "floorId": [],
+        "areaId": [],
+        "deviceId": [
+            "43cc0bc35bd4f46de5c000a68362fcba"
+        ],
+        "entityId": [],
+        "labelId": [],
+        "data": "",
+        "dataType": "jsonata",
+        "mergeContext": "",
+        "mustacheAltTags": false,
+        "outputProperties": [],
+        "queue": "none",
+        "blockInputOverrides": true,
+        "domain": "light",
+        "service": "turn_on",
+        "x": 610,
+        "y": 300,
+        "wires": [
+            [
+                "410bc09a5b7f1ee1"
+            ]
+        ]
+    },
+    {
+        "id": "699f7edf01d6ce7a",
+        "type": "debug",
+        "z": "3f1460d4bde80ca9",
+        "name": "debug 3",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 770,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "410bc09a5b7f1ee1",
+        "type": "debug",
+        "z": "3f1460d4bde80ca9",
+        "name": "debug 4",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 770,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "84cc1486da9972d4",
+        "type": "inject",
+        "z": "3f1460d4bde80ca9",
+        "name": "开机",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "true",
+        "payloadType": "bool",
+        "x": 130,
+        "y": 580,
+        "wires": [
+            [
+                "502fb4a8fe63ac6c"
+            ]
+        ]
+    },
+    {
+        "id": "806a50c381034411",
+        "type": "inject",
+        "z": "3f1460d4bde80ca9",
+        "name": "关机",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "false",
+        "payloadType": "bool",
+        "x": 130,
+        "y": 640,
+        "wires": [
+            [
+                "c37b1d80f733864e"
+            ]
+        ]
+    },
+    {
+        "id": "c37b1d80f733864e",
+        "type": "api-call-service",
+        "z": "3f1460d4bde80ca9",
+        "name": "",
+        "server": "b9222194dec3072f",
+        "version": 7,
+        "debugenabled": false,
+        "action": "switch.turn_off",
+        "floorId": [],
+        "areaId": [],
+        "deviceId": [
+            "c3dc604f810bbff1af46a7fe05e23058"
+        ],
+        "entityId": [],
+        "labelId": [],
+        "data": "",
+        "dataType": "jsonata",
+        "mergeContext": "",
+        "mustacheAltTags": false,
+        "outputProperties": [],
+        "queue": "none",
+        "blockInputOverrides": true,
+        "domain": "switch",
+        "service": "turn_off",
+        "x": 640,
+        "y": 640,
+        "wires": [
+            [
+                "3458d4974c55d9de"
+            ]
+        ]
+    },
+    {
+        "id": "3458d4974c55d9de",
+        "type": "debug",
+        "z": "3f1460d4bde80ca9",
+        "name": "debug 5",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 880,
+        "y": 640,
+        "wires": []
+    },
+    {
+        "id": "b9222194dec3072f",
+        "type": "server",
+        "name": "Home Assistant",
+        "version": 6,
+        "addon": false,
+        "rejectUnauthorizedCerts": true,
+        "ha_boolean": [
+            "y",
+            "yes",
+            "true",
+            "on",
+            "home",
+            "open"
+        ],
+        "connectionDelay": true,
+        "cacheJson": true,
+        "heartbeat": false,
+        "heartbeatInterval": 30,
+        "areaSelector": "friendlyName",
+        "deviceSelector": "friendlyName",
+        "entitySelector": "friendlyName",
+        "statusSeparator": ": ",
+        "statusYear": "hidden",
+        "statusMonth": "short",
+        "statusDay": "numeric",
+        "statusHourCycle": "default",
+        "statusTimeFormat": "h:m",
+        "enableGlobalContextStore": false
+    },
+    {
+        "id": "219d6c07bded34d4",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-contrib-home-assistant-websocket": "0.80.3"
+        }
+    }
+]

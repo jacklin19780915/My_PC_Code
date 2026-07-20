@@ -1,0 +1,115 @@
+# Nginx 完整主配置文件（企业级、无依赖、零报错、适配OA系统）
+# 作者：运维优化版
+# 适用：CentOS / Ubuntu 全版本 Nginx
+
+# 全局核心配置
+user  nginx;
+worker_processes  auto;
+error_log  /var/log/nginx/error.log warn;
+pid        /var/run/nginx.pid;
+
+# 最大文件打开数
+worker_rlimit_nofile 65535;
+
+events {
+    worker_connections  65535;
+    use epoll;
+    multi_accept on;
+}
+
+# HTTP全局模块
+http {
+    include       /etc/nginx/mime.types;
+    default_type  application/octet-stream;
+
+    # 日志格式优化
+    log_format  main  '$remote_addr - $remote_user [$time_local] "$request" '
+                      '$status $body_bytes_sent "$http_referer" '
+                      '"$http_user_agent" "$http_x_forwarded_for"';
+
+    access_log  /var/log/nginx/access.log  main;
+
+    # 基础性能优化
+    sendfile        on;
+    tcp_nopush     on;
+    tcp_nodelay     on;
+    keepalive_timeout  65;
+    gzip  on;
+
+    # 全局反向代理核心参数（内置、无需外部依赖）
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_set_header X-Forwarded-Port $server_port;
+
+    # 超时时间（适配OA长连接、表单提交、文件上传）
+    proxy_connect_timeout 60s;
+    proxy_read_timeout 300s;
+    proxy_send_timeout 300s;
+
+    # 关闭动态内容缓存，解决后台数据不更新、URL解析报错
+    proxy_cache off;
+    proxy_buffering off;
+
+    # 数据包与上传大小优化
+    client_max_body_size 1024M;
+    client_body_buffer_size 10M;
+    proxy_buffer_size 128k;
+    proxy_buffers 4 256k;
+    proxy_busy_buffers_size 512k;
+
+    # 全局安全响应头
+    charset utf-8;
+    add_header X-Frame-Options SAMEORIGIN;
+    add_header X-Content-Type-Options nosniff;
+    add_header X-XSS-Protection "1; mode=block";
+
+    # 1. oa.ke.com 反向代理 192.168.3.1:8088
+    server {
+        listen 80;
+        server_name oa.ke.com;
+        access_log /var/log/nginx/oa.ke.com.log main;
+        error_log /var/log/nginx/oa.ke.com.err.log warn;
+
+        location / {
+            proxy_pass http://192.168.3.1:8088;
+        }
+    }
+
+    # 2. ob.ke.com 反向代理 192.168.3.3:8089
+    server {
+        listen 80;
+        server_name ob.ke.com;
+        access_log /var/log/nginx/ob.ke.com.log main;
+        error_log /var/log/nginx/ob.ke.com.err.log warn;
+
+        location / {
+            proxy_pass http://192.168.3.3:8089;
+        }
+    }
+
+    # 3. oc.ke.com 反向代理 192.168.3.4:8099
+    server {
+        listen 80;
+        server_name oc.ke.com;
+        access_log /var/log/nginx/oc.ke.com.log main;
+        error_log /var/log/nginx/oc.ke.com.err.log warn;
+
+        location / {
+            proxy_pass http://192.168.3.4:8099;
+        }
+    }
+
+    # 4. od.ke.com 反向代理 192.168.3.5:80
+    server {
+        listen 80;
+        server_name od.ke.com;
+        access_log /var/log/nginx/od.ke.com.log main;
+        error_log /var/log/nginx/od.ke.com.err.log warn;
+
+        location / {
+            proxy_pass http://192.168.3.5:80;
+        }
+    }
+}

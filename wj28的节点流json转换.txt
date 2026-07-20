@@ -1,0 +1,40 @@
+// ========== 第一步：获取Modbus原始数据 ==========
+const raw = msg.payload;
+
+// ========== 第二步：0-10V 电压计算公式 ==========
+function calc(v) {
+    return (v * 10 / 32767).toFixed(2);
+}
+
+// 计算8路电压值
+const Data = {
+    A0: calc(raw[0]),
+    A1: calc(raw[1]),
+    A2: calc(raw[2]),
+    A3: calc(raw[3]),
+    A4: calc(raw[4]),
+    A5: calc(raw[5]),
+    A6: calc(raw[6]),
+    A7: calc(raw[7])
+};
+
+// ========== 第三步：生成时间戳 ==========
+let now = new Date();
+now.setMilliseconds(0);
+let time = now.getTime();
+
+// ========== 第四步：组装平台MQTT格式 ==========
+let mqttJSON = [
+    { "time": time, "sensor_device_id": 1, "port_id": 0, "sdata": Data.A0 },
+    { "time": time, "sensor_device_id": 1, "port_id": 1, "sdata": Data.A1 },
+    { "time": time, "sensor_device_id": 1, "port_id": 2, "sdata": Data.A2 },
+    { "time": time, "sensor_device_id": 1, "port_id": 3, "sdata": Data.A3 },
+    { "time": time, "sensor_device_id": 1, "port_id": 4, "sdata": Data.A4 },
+    { "time": time, "sensor_device_id": 1, "port_id": 5, "sdata": Data.A5 },
+    { "time": time, "sensor_device_id": 1, "port_id": 6, "sdata": Data.A6 },
+    { "time": time, "sensor_device_id": 1, "port_id": 7, "sdata": Data.A7 }
+];
+
+// 输出最终MQTT数据
+msg.payload = mqttJSON;
+return msg;
